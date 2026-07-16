@@ -1,17 +1,26 @@
-# hello-world plugin
+# hello-world — sample PATAPIM plugin
 
-Minimal PATAPIM plugin: two MCP tools + a command. See [docs/plugins.md](../../docs/plugins.md).
+The canonical starter plugin for [PATAPIM](https://patapim.ai). Demonstrates the full contribution surface:
 
-Install:
+- **MCP tools** — every Claude Code / Codex session inside PATAPIM gets `plugin_hello_world_echo` and `plugin_hello_world_count_terminals`
+- **Commands** — "Say hello" / "Count terminals" buttons on the plugin card
+- **Instruction block** — standing context injected into your AI memory files while enabled
+- **Panel** — a sandboxed UI window (`panel.html`) talking to the Local API with the plugin's scoped token
+
+## Install
+
+From PATAPIM: **Preferences → Local API → Marketplace → Hello World → Install** (it's in the default [community index](https://github.com/G3dar/patapim-plugins)).
+
+Or manually:
 
 ```bash
-cp -r . ~/.patapim/plugins/hello-world
+git clone https://github.com/G3dar/patapim-plugin-hello-world ~/.patapim/plugins/hello-world
 ```
 
-Then in PATAPIM: **Preferences → Local API → PATAPIM plugins → enable "hello-world"**.
+Then enable it in **Preferences → Local API → PATAPIM plugins** and approve its permissions.
 
-What it demonstrates:
-- **MCP tools** — any Claude Code session inside PATAPIM gets `plugin_hello_world_echo` and `plugin_hello_world_count_terminals`.
-- **`commands`** — the plugin card shows "Say hello" and "Count terminals" buttons that dispatch to the plugin process.
-- **`instructionBlocks`** — a note about the plugin is injected into your AI memory files while it's enabled, and removed when you disable it.
-- **`panels`** — a "Hello Panel" button opens a sandboxed window (`panel.html` + `panel.js`) that calls the scoped Local API through `window.patapimPlugin`.
+## Docs
+
+Writing your own plugin: [patapim-sdk → docs/plugins.md](https://github.com/G3dar/patapim-sdk/blob/main/docs/plugins.md)
+
+MIT licensed.
