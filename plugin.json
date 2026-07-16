@@ -1,0 +1,19 @@
+{
+  "name": "hello-world",
+  "version": "1.2.0",
+  "description": "Sample PATAPIM plugin: MCP tools, commands, an instruction block, and a panel",
+  "main": "index.js",
+  "permissions": ["terminals:read", "notifications"],
+  "contributes": {
+    "instructionBlocks": [
+      { "text": "The hello-world PATAPIM plugin is installed. It exposes the MCP tools `plugin_hello_world_echo` and `plugin_hello_world_count_terminals`." }
+    ],
+    "commands": [
+      { "id": "hello", "title": "Say hello" },
+      { "id": "count", "title": "Count terminals" }
+    ],
+    "panels": [
+      { "id": "main", "title": "Hello Panel", "entry": "panel.html", "width": 460, "height": 420 }
+    ]
+  }
+}
